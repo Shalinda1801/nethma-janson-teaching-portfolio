@@ -1,0 +1,339 @@
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('./assets/playfair-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Inter;
+  src: url('./assets/inter-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 750;
+  font-display: swap;
+}
+
+/* Editorial layouts shared by the home and teaching philosophy pages. */
+:root {
+  --sans: Inter, 'Segoe UI', system-ui, sans-serif;
+  --serif: 'Playfair Display', Georgia, serif;
+  --editorial-width: 1360px;
+}
+
+.site-header {
+  background: #181715;
+  border-bottom-color: #d6b57836;
+}
+.nav-shell {
+  width: min(var(--editorial-width), calc(100% - 64px));
+  min-height: 76px;
+  padding: 0;
+  gap: 24px;
+}
+.brand strong { font: 600 1.38rem var(--serif); }
+.brand small { color: #e7decd; font-size: .76rem; }
+.nav-items { gap: clamp(12px, 1.2vw, 24px); }
+.nav-link {
+  font: 550 .84rem/1.3 var(--sans);
+  padding: 13px 0;
+  gap: 5px;
+}
+.nav-link::after { height: 1px; box-shadow: none; }
+.dropdown {
+  top: calc(100% + 8px);
+  left: 0;
+  right: auto;
+  min-width: 230px;
+  background: #1e1d1c;
+}
+.nav-group:last-of-type .dropdown { left: auto; right: 0; }
+.dropdown a { font-family: var(--sans); }
+.button { font: 650 .9rem/1.3 var(--sans); }
+.card h3, .artefact-card h2 { font: 650 1.12rem/1.35 var(--sans); }
+.editorial-section { scroll-margin-top: 76px; padding-block: clamp(50px, 7vw, 108px); }
+.editorial-section > .container, .hero > .container {
+  width: min(var(--editorial-width), calc(100% - 112px));
+}
+.editorial-split {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: clamp(30px, 6.3vw, 94px);
+  align-items: center;
+}
+.editorial-section h2 { font-size: clamp(2.15rem, 4.6vw, 4.2rem); font-weight: 500; }
+.editorial-section .eyebrow { margin-bottom: 12px; }
+.editorial-section p { line-height: 1.7; }
+
+.hero {
+  min-height: auto;
+  background: #161513;
+  border-bottom: 1px solid #b997593d;
+}
+.hero::before {
+  background: radial-gradient(ellipse at 75% 45%, #32302d 0%, #1c1b1a 32%, transparent 66%),
+    linear-gradient(125deg, #0f0e0d, #1f1e1c);
+}
+.hero::after {
+  background: repeating-radial-gradient(ellipse at 74% 43%, transparent 0 76px, #c6ba7420 77px, transparent 78px 102px);
+  mask-image: radial-gradient(ellipse at 78% 42%, #000 8%, transparent 59%);
+}
+.hero[data-spotlight]::after {
+  background: radial-gradient(300px circle at var(--pointer-x) var(--pointer-y), #e2c89916, transparent 80%),
+    repeating-radial-gradient(ellipse at 74% 43%, transparent 0 76px, #c6ba7420 77px, transparent 78px 102px);
+}
+.hero-inner {
+  padding: clamp(64px, 8vw, 122px) 0;
+  min-height: auto;
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 65px);
+}
+.hero h1 {
+  font-size: clamp(3rem, 5.35vw, 5.35rem);
+  font-weight: 500;
+  max-width: 13ch;
+  margin-block: 12px;
+}
+.hero-intro {
+  font: 650 .76rem/1.35 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  gap: 12px;
+}
+.hero-intro::after { display: none; }
+.hero-intro span { font-size: .66rem; }
+.hero-subtitle { font-size: clamp(.93rem, 1.45vw, 1.18rem); }
+.hero-role { font-size: .92rem; margin-top: 8px; }
+.hero .quote { color: #e7e6e5; margin-top: 20px; max-width: 56ch; }
+.hero .actions { margin-top: 23px; }
+.hero-meta {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  gap: 11px 18px;
+  border-top: 1px solid #d4b57240;
+  margin-top: 28px;
+  padding-top: 15px;
+}
+.hero-meta dt { color: #f0d393; font-weight: 700; }
+.hero-meta dd { margin: 0; font-size: .8rem; line-height: 1.5; }
+.hero-visual {
+  height: auto;
+  aspect-ratio: 1.08;
+  min-width: 0;
+  isolation: isolate;
+}
+.hero-visual .globe-base { display: none; }
+.hero-visual .globe-canvas,
+.hero-visual .globe-fallback { inset: 0 0 34px; }
+.globe-fallback span {
+  width: min(66%, 370px);
+  border-color: #c6a365;
+  box-shadow: inset 0 0 15px #c6a36543, 0 0 24px #a3814544;
+  filter: saturate(.72) brightness(.89);
+}
+.globe-fallback span::after { border-width: 1px; box-shadow: 0 0 5px #c5a568; }
+.hero-visual .motion-toggle { right: 0; bottom: 0; }
+
+.about-preview {
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(ellipse at 15% 50%, #e9e9d9, transparent 48%), #f6f1e7;
+}
+.about-editorial { grid-template-columns: minmax(0, .83fr) minmax(0, 1.17fr); }
+.portrait-stage {
+  position: relative;
+  width: min(100%, 420px);
+  margin-inline: auto;
+  padding: 26px 31px 37px;
+}
+.portrait-stage::before, .portrait-stage::after {
+  content: '';
+  position: absolute;
+  width: 140px;
+  height: 100px;
+  background: url('./assets/academic-botanical.svg') center/contain no-repeat;
+  pointer-events: none;
+}
+.portrait-stage::before { bottom: 0; left: 0; }
+.portrait-stage::after { top: 0; right: 0; rotate: 180deg; }
+.portrait-stage .portrait {
+  z-index: 1;
+  margin: 0;
+  min-height: 0;
+  aspect-ratio: 4 / 4.8;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #cac8c4, #b1aea9);
+  box-shadow: -14px 14px 0 #68645e, 0 20px 34px #312f2c22;
+}
+.about-copy > p:not(.eyebrow) { margin-block: 17px 24px; max-width: 56ch; }
+.academic-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 26px;
+  padding-block: 15px;
+  border-block: 1px solid #d9d3c3;
+}
+.academic-highlights > div { display: flex; align-items: center; gap: 8px; }
+.academic-highlights svg { color: #6a4d1a; width: 22px; }
+.academic-highlights small { display: block; color: #5e5b56; }
+.about-copy .role { width: fit-content; margin-block: 19px; }
+.about-copy .button { align-self: flex-start; }
+
+.philosophy-preview {
+  border: 0;
+  border-radius: 0;
+  min-height: auto;
+  background: #1a1917;
+}
+.philosophy-preview::before {
+  background: radial-gradient(ellipse at 88% 56%, #373532, transparent 59%), linear-gradient(95deg, #141312, #1e1d1b);
+}
+.philosophy-editorial {
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  gap: clamp(29px, 4.5vw, 70px);
+}
+.philosophy-copy { max-width: none; }
+.philosophy-copy h2 { color: #f8eedb; font-size: clamp(2rem, 3.75vw, 3.45rem); }
+.philosophy-copy h2 span, .philosophy-copy .eyebrow { color: #e6c984; }
+.philosophy-copy > p:not(.eyebrow) { color: #ebe5da; margin-top: 17px; }
+.principles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 24px;
+}
+.principles > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 62px;
+  padding: 8px;
+  border: 1px solid #d4af6740;
+  background: #292725;
+  text-align: start;
+  font: 550 .82rem/1.35 var(--sans);
+}
+.principles > div:last-child { border: 1px solid #d4af6740; }
+.principles span {
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  flex: 0 0 34px;
+  border: 0;
+  color: #ebcf95;
+  background: none;
+}
+.philosophy-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-width: 0;
+  aspect-ratio: 3 / 2;
+  border: 1px solid #c3a36550;
+  border-radius: 7px;
+  background: url('./assets/philosophy-study.webp') center/cover no-repeat;
+  box-shadow: 0 14px 40px #08080855;
+}
+.philosophy-stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #1817164a, transparent 50%);
+  pointer-events: none;
+}
+.philosophy-stage .globe-small {
+  inset: 2% 27% 18% 10%;
+  width: auto;
+  height: auto;
+  opacity: 1;
+}
+.philosophy-stage .globe-small .globe-fallback span { width: min(59%, 230px); }
+.philosophy-stage .globe-base {
+  bottom: 6%;
+  width: 48%;
+  height: 9%;
+  background: radial-gradient(ellipse, #ebddc5 0 6%, #a68b5a 10%, #383632 31%, #e2bc67 35%, #292725 40%, #9e793e 48%, #302616 66%, #1c1d13 70%);
+  box-shadow: 0 7px 8px #000b, 0 0 14px #bca67f58;
+}
+.philosophy-stage .motion-toggle { bottom: -13%; right: auto; left: 0; }
+.page-body > .philosophy-preview { padding: clamp(23px, 4vw, 54px); }
+.page-body > .philosophy-preview > .container { width: 100%; }
+
+.home-story { padding-block: clamp(43px, 5.8vw, 80px); border-bottom: 1px solid #dcd4c6; }
+.home-story .editorial-split { align-items: start; }
+.story-heading .text-link { margin-top: 14px; }
+.story-content { align-self: center; }
+.story-content > p + * { margin-top: 12px; }
+.story-content > .editorial-list + p { margin-top: 13px; color: #615d57; font-size: .88rem; }
+.editorial-list { padding: 0; list-style: none; }
+.editorial-list > li { border-bottom: 1px solid #d4d5c5; padding: 10px 0; }
+.editorial-list > li:first-child { border-top: 1px solid #d4d5c5; }
+.classroom-image {
+  aspect-ratio: 2.25;
+  border-radius: 7px;
+  background: url('./assets/teaching-classroom.webp') center 53%/cover no-repeat;
+  margin-bottom: 13px;
+}
+.classroom-banner {
+  background: linear-gradient(90deg, #1a1917 12%, #1a1917e8 45%, #1a191746), url('./assets/teaching-classroom.webp') right 53%/cover;
+}
+.page-banner:not(.classroom-banner) {
+  background: radial-gradient(ellipse at 86% 12%, #3a3834, transparent 61%), #1a1917;
+}
+.sage-story { background: #ede7dd; }
+.dark-story { background: #262422; color: #f6f1e7; }
+.dark-story .text-link { color: #efd28f; }
+.artefact-showcase { background: #f1eadd; }
+.showcase-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 25px; }
+.artefact-showcase .subject-art { min-height: 145px; }
+
+@media (min-width: 1081px) {
+  .nav-toggle { display: none; }
+  .nav-items { display: flex; position: static; padding: 0; overflow: visible; border: 0; max-height: none; background: none; }
+  .nav-link { width: auto; white-space: nowrap; }
+  .nav-link::after { right: 0; width: auto; }
+  .dropdown { position: absolute; margin: 0; }
+}
+@media (max-width: 1080px) {
+  .nav-shell { width: calc(100% - 48px); min-height: 70px; }
+  .nav-items { max-height: calc(100dvh - 70px); }
+  .editorial-section > .container, .hero > .container { width: calc(100% - 64px); }
+  .hero-inner { gap: 20px; }
+}
+@media (max-width: 740px) {
+  .editorial-section > .container, .hero > .container { width: calc(100% - 40px); }
+  .nav-shell { width: calc(100% - 36px); min-height: 64px; }
+  .nav-items { max-height: calc(100dvh - 64px); }
+  .hero-inner, .editorial-split, .about-editorial, .philosophy-editorial { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .hero-inner { padding-block: 54px 33px; }
+  .hero h1 { font-size: clamp(2.85rem, 9.1vw, 4.8rem); }
+  .hero-visual { width: min(100%, 460px); aspect-ratio: 1.18; }
+  .portrait-stage { width: min(78%, 340px); padding: 19px 22px 30px; }
+  .showcase-heading { align-items: start; flex-direction: column; }
+  .hero .button { min-width: auto; }
+  .philosophy-preview { padding-inline: 0; }
+}
+@media (max-width: 400px) {
+  .principles > div { gap: 3px; font-size: .74rem; }
+  .principles span { flex-basis: 28px; }
+  .hero-visual .motion-toggle { bottom: 0; }
+}
+.about-preview, .philosophy-preview { padding-inline: 0; }
+@media (min-width: 1081px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .nav-link:not(.current, [aria-current])::after {
+    transform: scaleX(var(--nav-hover, 0));
+    transition: none;
+  }
+}
+@media print {
+  .hero, .philosophy-preview, .dark-story { background: #fff; color: #111; }
+  .hero-visual, .philosophy-stage, .hero::before, .hero::after, .philosophy-preview::before { display: none; }
+}
+
+.resource-card .subject-art::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: '';
+  background: url('./assets/academic-resource.svg') center / min(100%, 400px) auto no-repeat;
+  opacity: .22;
+}

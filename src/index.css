@@ -1,0 +1,43 @@
+﻿@import "tailwindcss";
+
+@theme {
+  --color-midnight-emerald: #0f0f0e;
+  --color-dark-forest: #191817;
+  --color-deep-green: #2e2c2a;
+  --color-academic-green: #76561e;
+  --color-soft-sage: #b3b0ac;
+  --color-champagne-gold: #d4af67;
+  --color-warm-ivory: #f6f1e7;
+  --color-warm-beige: #e7dfd2;
+}
+
+:root {
+  --dark:var(--color-midnight-emerald);
+  --green:var(--color-deep-green);
+  --gold:var(--color-champagne-gold);
+  --ivory:var(--color-warm-ivory);
+  --beige:var(--color-warm-beige);
+  --ink:#21201e;
+  --muted:#615d57;
+  --line:#dcd0bc;
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: 'Segoe UI', system-ui, sans-serif;
+  color:var(--ink);
+  background:var(--ivory);
+  font: 16px/1.65 var(--sans);
+  text-rendering:optimizeLegibility;
+}
+* {box-sizing:border-box}
+body{margin:0;min-width:280px}
+h1,h2,h3,p,ul,ol,dl{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.65rem,5.8vw,5.5rem);letter-spacing:-.045em}
+h2{font-size:clamp(1.6rem,3.1vw,2.65rem);letter-spacing:-.035em}
+h3{font-size:1.35rem}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit}
+button{cursor:pointer}
+img{max-width:100%;display:block}
+:focus-visible{outline:3px solid #a86a14;outline-offset:4px}
+[hidden]{display:none!important}
+#main-content:focus{outline:none}
