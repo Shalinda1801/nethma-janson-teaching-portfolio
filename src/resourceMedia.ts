@@ -126,6 +126,7 @@ export const resourceMedia: Record<string, Media[]> = {
     ['img-6871.webp', 'Mathematic Operations & Number Card to Create the Equations'],
     ['img-6872.webp', 'Set notation display cards'],
     ['img-6873.webp', 'Worked visual example of a set'],
+    ['img-6874.webp', 'Set notation cards and examples'],
   ]),
   'classroom-teaching-videos': evidence('recordings', [
     ['video-2026-11-26-21-10-51.mp4', 'University whiteboard instruction'],
