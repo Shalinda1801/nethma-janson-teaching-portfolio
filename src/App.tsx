@@ -555,9 +555,9 @@ function Identity() {
   const sections = [['qualifications','Qualifications'],['teaching-experience','Teaching Experience'],['achievements','Achievements'],['school-community','School Community'],['university-life','University Life'],['leadership','Leadership'],['concluding-reflection','Concluding Reflection'],['professional-development-plan','Development Plan'],['academic-integrity','Academic Integrity']]
   const school = media['school-community']
   const community = [
-    ['School events and performances', school.slice(0,4)],
+    ['School events and performances', media['school-events']],
     ['Teacher appreciation', school.filter(entry => /appreciation|plant gift/.test(entry.title.toLowerCase()))],
-    ['Teachers’ Day and colleagues', school.filter((entry,index) => index >= 4 && !/appreciation|plant gift/.test(entry.title.toLowerCase()))],
+    ['Teachers’ Day and colleagues', school.filter(entry => !/appreciation|plant gift/.test(entry.title.toLowerCase()))],
   ] as const
   const cv = media.cv.find(available)
   const extracurricular = media['university-extracurricular']

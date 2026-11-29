@@ -154,12 +154,14 @@ export const resourceMedia: Record<string, Media[]> = {
   'university-extracurricular': evidence('university-life', [
     ['video-2026-11-26-21-23-51.mp4', 'University Teaching Presentation and Cohort Activities – Exhibition Art'],
   ]),
+  'school-events': evidence('internship', [
+    ['img-4919.webp', 'School grounds during an outdoor event'],
+    ['288ba9d3-cf99-46b6-be8c-eb91ad8ae8aa.webp', 'School stage performance'],
+    ['2adfd8f7-8ef3-47e4-a099-4b1c8f161367.webp', 'Dancers during the school performance'],
+    ['img-5225.mp4', 'Behind the curtain at a school event'],
+  ]),
   'school-community': [
     ...evidence('internship', [
-      ['img-4919.webp', 'School grounds during an outdoor event'],
-      ['288ba9d3-cf99-46b6-be8c-eb91ad8ae8aa.webp', 'School stage performance'],
-      ['2adfd8f7-8ef3-47e4-a099-4b1c8f161367.webp', 'Dancers during the school performance'],
-      ['img-5225.mp4', 'Behind the curtain at a school event'],
       ['photo-2026-10-05-21-51-34.webp', 'Teacher appreciation cards'],
       ['photo-2026-10-06-15-25-48.webp', 'Colleagues at a school celebration'],
       ['photo-2026-10-07-08-47-03.webp', 'A small plant gift'],

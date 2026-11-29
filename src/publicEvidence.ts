@@ -1,5 +1,8 @@
 export const publicEvidence = new Set([
   '/media/evidence/goals/my-growth-smart-goals.pdf',
+  '/media/evidence/internship/photo-2026-10-07-08-47-03.webp',
+  '/media/evidence/internship/photo-2026-10-07-08-47-03-1.webp',
+  '/media/evidence/internship/photo-2026-10-07-08-47-03-2.webp',
   '/media/evidence/lesson-plans/camscanner-2026-11-26-21-21.pdf',
   '/media/evidence/lesson-plans/camscanner-2026-11-26-21-23.pdf',
   '/media/evidence/lesson-plans/camscanner-2026-11-26-21-26.pdf',
@@ -9,6 +12,8 @@ export const publicEvidence = new Set([
   '/media/evidence/my-profile/img-4172.webp',
   '/media/evidence/my-profile/img-9641.webp',
   '/media/evidence/photos/img-6395.webp',
+  '/media/evidence/photos/img-6340.webp',
+  '/media/evidence/photos/img-6341.webp',
   '/media/evidence/photos/img-6867.webp',
   '/media/evidence/photos/img-6868.webp',
   '/media/evidence/photos/img-6869.webp',
