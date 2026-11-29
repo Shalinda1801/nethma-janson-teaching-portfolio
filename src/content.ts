@@ -1,4 +1,4 @@
-import { resourceMedia } from './resourceMedia'
+import { lecturerFilePrefix, resourceMedia } from './resourceMedia'
 
 export const profile = {
   name: 'Nethma Janson',
@@ -37,7 +37,7 @@ export type Media = {
 
 export function available(media: Media) {
   const source = media.localPath || media.url
-  return Boolean(source && /^(\/media\/(?!\/)|https:\/\/)/.test(source) && media.availability !== 'pending' && media.status === 'approved' && (!media.requiresConsent || media.consentConfirmed))
+  return Boolean(source && (/^(\/media\/(?!\/)|https:\/\/)/.test(source) || source.startsWith(lecturerFilePrefix)) && media.availability !== 'pending' && media.status === 'approved' && (!media.requiresConsent || media.consentConfirmed))
 }
 
 export const media: Record<string, Media[]> = resourceMedia

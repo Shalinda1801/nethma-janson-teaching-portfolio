@@ -21,7 +21,7 @@ function evidence(folder: string, files: [filename: string, title: string][]): M
       provider: 'local',
       thumbnail: kind === 'image' ? (extension === 'jpg' ? localPath : `${stem}-thumb.webp`) : kind === 'slides' ? undefined : `${stem}.webp`,
     }
-  }).filter(entry => import.meta.env.DEV || !entry.localPath.startsWith('/media/review/'))
+  })
 }
 
 const mediaCaptions: Record<string,string> = {
@@ -42,7 +42,7 @@ const mediaCaptions: Record<string,string> = {
   'img-6855.webp': 'Certificate excerpt. Registration number, certificate number and signature are excluded.',
 }
 
-export const resourceMedia: Record<string, Media[]> = {
+const allEvidence: Record<string, Media[]> = {
   heroPortrait: evidence('my-profile', [['img-4172.webp', 'Nethma Janson’s professional headshot']]),
   portrait: evidence('my-profile', [['img-9641.webp', 'Nethma Janson in a pink saree']]),
   'learning-goals': [
@@ -181,3 +181,25 @@ export const resourceMedia: Record<string, Media[]> = {
   ],
   cv: evidence('profile', [['nethma-janson-cv.pdf', 'Nethma Janson CV']]),
 }
+
+const reviewPrefix = '/media/review/'
+export const lecturerFilePrefix = '/api/lecturer?file='
+
+export function buildResourceMedia(files: Record<string, string | null> = {}): Record<string, Media[]> {
+  return Object.fromEntries(Object.entries(allEvidence).map(([group, items]) => [
+    group,
+    items.flatMap(item => {
+      if (!item.localPath?.startsWith(reviewPrefix) || import.meta.env.DEV) return [item]
+      const path = item.localPath.slice(reviewPrefix.length)
+      if (!Object.hasOwn(files, path)) return []
+      const thumbnail = files[path]
+      return [{
+        ...item,
+        localPath: lecturerFilePrefix + path,
+        thumbnail: typeof thumbnail === 'string' ? lecturerFilePrefix + thumbnail : undefined,
+      }]
+    }),
+  ]))
+}
+
+export const resourceMedia = buildResourceMedia()

@@ -1,5 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "rewrites": [{ "source": "/((?!assets/|media/).*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/((?!api/|assets/|media/).*)", "destination": "/index.html" }]
 }

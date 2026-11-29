@@ -20,6 +20,7 @@ import swotBanner from './assets/page-banners/swot-analysis.webp'
 import { swotIntro, swotQuadrants, swotStrategies, swotSynthesis } from './swot'
 import identityBanner from './assets/page-banners/professional-identity.webp'
 import { academicDetails, draftArtefactReflections, draftRubricJustifications, guideGoalOutcomes, artefactDetails, artefacts, available, finalGoalReflections, footerLinks, goals, media, navigation, profile, rubric, rubricDescriptors, rubricEvidence, weightedMark, weightedTotal, type Media } from './content'
+import { buildResourceMedia } from './resourceMedia'
 import './App.css'
 import './Editorial.css'
 import './Showcase.css'
@@ -30,6 +31,7 @@ import './Redesign.css'
 const RubricRing = lazy(() => import('./RubricRing'))
 const DocumentPreview = lazy(() => import('./DocumentPreview'))
 const PhotoViewer = lazy(() => import('./PhotoViewer'))
+const PortfolioMedia = createContext(media)
 
 function Logo() {
   return <svg aria-hidden="true" viewBox="0 0 64 54" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
@@ -89,6 +91,7 @@ const academicHighlights = [
 ] as const
 
 function AboutPreview() {
+  const media = useContext(PortfolioMedia)
   const photo = media.portrait?.find(available)
   return <section className="classic-about reveal home-anchor" id="about-me" aria-labelledby="about-preview-title">
     <svg className="classic-about-curves" viewBox="0 0 800 540" preserveAspectRatio="none" aria-hidden="true">
@@ -152,6 +155,7 @@ function HeroBackdrop({portrait}: {portrait?: Media}) {
 }
 
 function Home() {
+  const media = useContext(PortfolioMedia)
   const portrait = media.heroPortrait?.find(available)
   const cv = media.cv?.find(available)
   return <>
@@ -222,6 +226,7 @@ function Page({title, category, intro, children}: {title:string;category:string;
 }
 
 function AboutMe() {
+  const media = useContext(PortfolioMedia)
   const philosophyPhoto = media['classroom-activities']?.find(entry => entry.localPath?.endsWith('/img-6663-students-blurred.jpg') && available(entry))
   return <Page title="About Me" category="Introduction">
     <section className="about-profile" aria-labelledby="about-profile-title">
@@ -369,18 +374,19 @@ const artefactCoverFiles: Record<string, string> = {
   'visual-teaching-aids': 'img-6325-students-blurred.jpg',
 }
 
-function artefactMedia(slug: string) {
+function artefactMedia(slug: string, media: Record<string, Media[]>) {
   return (evidenceKeys[slug] ?? [slug]).flatMap(key => media[key] ?? []).filter(available)
 }
 
 function Artefacts() {
+  const media = useContext(PortfolioMedia)
   const { hash } = useLocation()
   const active = artefacts.find(item => '#' + item.slug === hash)
   const activeIndex = active ? artefacts.indexOf(active) : -1
   return <Page title="Teaching Artefacts" category="Teaching practice" intro="Eight collections of classroom evidence and four-part reflections.">
     {!active && <nav className="artefact-index" id="artefact-index" aria-label="Browse teaching artefacts">{artefacts.map((item, index) => {
       const Icon = artefactIcons[index]
-      const items = artefactMedia(item.slug)
+      const items = artefactMedia(item.slug, media)
       const coverFile = artefactCoverFiles[item.slug]
       const preferredCover = coverFile ? items.find(entry => entry.localPath?.endsWith('/' + coverFile) && entry.thumbnail) : undefined
       const cover = preferredCover ?? items.find(entry => entry.thumbnail)
@@ -411,9 +417,10 @@ function LegacyArtefact() {
 }
 
 function ArtefactEvidence({item}: {item: typeof artefacts[number]}) {
+  const media = useContext(PortfolioMedia)
   const details=artefactDetails[item.slug]
   const sourceReflection=draftArtefactReflections[item.slug]
-  const entries=artefactMedia(item.slug)
+  const entries=artefactMedia(item.slug, media)
   const isModels=item.slug==='visual-teaching-aids'
   const documents=['past-paper-program','geometry-textbook-analysis'].includes(item.slug)
   const pairedModels = [
@@ -451,6 +458,7 @@ const internshipStages = [
 ] as const
 
 function InternshipProgress() {
+  const media = useContext(PortfolioMedia)
   const assessment = media['self-assessment']
   const photos = media['end-of-internship']
   return <section className="internship-progress" aria-labelledby="internship-progress-title">
@@ -476,6 +484,7 @@ function InternshipProgress() {
 }
 
 function LearningGoals() {
+  const media = useContext(PortfolioMedia)
   const internshipMedia = media['learning-goals']
   const evidenceLabels = ['View lesson plans', 'View weekly past-paper evidence', 'View visual support materials']
   return <Page title="Learning Goals & Progress" category="Professional learning" intro="Three goals connecting university training with classroom practice at i-GATE College.">
@@ -552,6 +561,7 @@ function LeadershipCards() {
   return <div className="card-grid"><Panel title="Senior School Prefect"><p>{academicDetails.secondarySchool}</p><p>School leadership provided opportunities to practice responsibility and support others.</p></Panel><Panel title="Kyokushin Karate"><p>Green belt and championship experience encouraged discipline and composure.</p></Panel><Panel title="Competitive Chess"><p>Championship experience developed strategic thinking and perseverance.</p></Panel></div>
 }
 function Identity() {
+  const media = useContext(PortfolioMedia)
   const sections = [['qualifications','Qualifications'],['teaching-experience','Teaching Experience'],['achievements','Achievements'],['school-community','School Community'],['university-life','University Life'],['leadership','Leadership'],['concluding-reflection','Concluding Reflection'],['professional-development-plan','Development Plan'],['academic-integrity','Academic Integrity']]
   const school = media['school-community']
   const community = [
@@ -596,6 +606,7 @@ const peerReceived = [
   ['Portfolio navigation and document context','Embedded PDFs took extra clicks to reach and needed context.','The portfolio now gives evidence a title and a preview, then places the four reflection prompts beneath each artefact’s evidence.'],
 ]
 function Feedback({peer=false}:{peer?:boolean}) {
+  const media = useContext(PortfolioMedia)
   const evidence = media[peer ? 'peer-evaluation' : 'mentor-feedback']
   const mentorDocuments = peer ? [] : media['mentor-master-teacher-feedback'].filter(available)
   return <Page title={peer?'Peer Evaluation':'Lecturer & Mentor Feedback'} category="Feedback & Peer Review">
@@ -792,7 +803,28 @@ function Layout() {
     <Route path="*" element={<NotFound/>}/>
   </Routes></main><Footer/></>
 }
-export default function App(){return <BrowserRouter><Layout/></BrowserRouter>}
+export default function App() {
+  const [portfolioMedia, setPortfolioMedia] = useState(media)
+
+  useEffect(() => {
+    if (import.meta.env.DEV) return
+    const controller = new AbortController()
+    void fetch('/api/lecturer?action=status', { signal: controller.signal, cache: 'no-store' })
+      .then(async response => {
+        if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) return
+        const { files } = await response.json() as { files?: Record<string, string | null> }
+        if (files && Object.keys(files).length && !controller.signal.aborted) {
+          setPortfolioMedia(buildResourceMedia(files))
+        }
+      })
+      .catch(() => {
+        // The public portfolio remains usable when lecturer access is unavailable.
+      })
+    return () => controller.abort()
+  }, [])
+
+  return <PortfolioMedia.Provider value={portfolioMedia}><BrowserRouter><Layout/></BrowserRouter></PortfolioMedia.Provider>
+}
 
 
 
