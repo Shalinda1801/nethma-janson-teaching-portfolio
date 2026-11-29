@@ -1,4 +1,5 @@
 export const releasedReviewEvidence = new Set([
+  '/media/evidence/internship/img-4919.webp',
   '/media/evidence/internship/photo-2026-10-05-21-51-34.webp',
   '/media/evidence/internship/photo-2026-10-07-08-47-05.webp',
   '/media/evidence/photos/img-6311.webp',
@@ -11,6 +12,7 @@ export const releasedReviewEvidence = new Set([
   '/media/evidence/photos/img-6329.webp',
   '/media/evidence/photos/img-6330.webp',
   '/media/evidence/photos/img-6331.webp',
+  '/media/evidence/photos/img-5554.webp',
   '/media/evidence/photos/img-6319.webp',
   '/media/evidence/photos/img-6321.webp',
   '/media/evidence/photos/img-6322.webp',
