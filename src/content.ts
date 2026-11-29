@@ -5,7 +5,7 @@ export const profile = {
   role: 'Mathematics Teacher',
   identity: 'Mathematics & Physical Sciences Educator',
   degree: 'B.Ed (Hons) in Physical Sciences',
-  studentId: '',
+  studentId: 'Hs23789920',
   email: '',
   socialLinks: [] as {label: string; url: string}[],
   canonicalOrigin: '',

@@ -9,7 +9,7 @@ import { HeroAtmosphere } from './HeroAtmosphere'
 import philosophyGeometryBooks from './assets/philosophy-geometry-books.webp'
 import philosophyBanner from './assets/philosophy-teaching-desk.webp'
 import classroomPhoto from './assets/teaching-classroom.webp'
-import nethmaPortrait from './assets/nethma-portrait-original.png'
+import nethmaPortrait from './assets/myself1.jpeg'
 import aboutMeBanner from './assets/page-banners/about-me.webp'
 import acknowledgementsArt from './assets/page-banners/acknowledgements.webp'
 import learningGoalsBanner from './assets/page-banners/learning-goals.webp'
@@ -91,15 +91,13 @@ const academicHighlights = [
 ] as const
 
 function AboutPreview() {
-  const media = useContext(PortfolioMedia)
-  const photo = media.portrait?.find(available)
   return <section className="classic-about reveal home-anchor" id="about-me" aria-labelledby="about-preview-title">
     <svg className="classic-about-curves" viewBox="0 0 800 540" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 103c65-95 121-45 205-110M0 81c72-57 121-24 194-86M0 505c152-86 230 38 393 26s188-85 307-35c39 16 71 22 100 20M563 540c91-82 165-12 237-127"/>
     </svg>
     <div className="classic-about-grid">
       <div className="portrait-stage"><div className="portrait">
-        {photo ? <img src={photo.localPath || photo.url} alt={photo.alt || photo.title} loading="lazy"/> : <ImageIcon size={62} strokeWidth={1.35} aria-label="Portrait pending"/>}
+        <img src={nethmaPortrait} alt="Nethma Janson" loading="lazy"/>
       </div></div>
       <div className="classic-about-copy">
         <h2 id="about-preview-title">About Me</h2>
@@ -108,8 +106,8 @@ function AboutPreview() {
       </div>
       <div className="about-teaching-profile">
         <BriefcaseBusiness size={24} aria-hidden="true"/>
-        <h3>O/L Mathematics</h3>
-        <p>I teach in English and Sinhala.</p>
+        <h3>Secondary Mathematics</h3>
+        <p>I teach in English Medium</p>
         <Link className="text-link" to="/professional-identity#teaching-experience">Read My Teaching Journey <ArrowRight size={16}/></Link>
       </div>
     </div>
@@ -165,6 +163,7 @@ function Home() {
         <div className="hero-copy">
           <p className="eyebrow hero-intro"><span>ED4023</span> Teaching Portfolio</p>
           <h1>{profile.name}</h1>
+          {profile.studentId && <p className="classic-cover">{profile.studentId}</p>}
           <p className="hero-subtitle">{profile.identity}</p>
           <p className="quote">A learner-centred educator dedicated to making Mathematics and the Physical Sciences meaningful, engaging and accessible through inclusive, evidence-informed teaching.</p>
           <div className="actions"><Link className="button gold" to="/teaching-artefacts">Explore My Portfolio <ArrowRight size={18}/></Link>
@@ -172,7 +171,7 @@ function Home() {
           </div>
           <p className="hero-role">{profile.role}</p>
           <p className="classic-cover">{academicDetails.specialization}</p>
-          <p className="classic-cover">{profile.degree} <span>·</span> SLIIT <span>·</span> Year 4, Semester 1{profile.studentId && <> <span>·</span> {profile.studentId}</>}</p>
+          <p className="classic-cover">{profile.degree} <span>·</span> SLIIT <span>·</span> Year 4, Semester 1</p>
         </div>
         <HeroBackdrop portrait={portrait}/>
       </div>
@@ -230,7 +229,7 @@ function AboutMe() {
   const philosophyPhoto = media['classroom-activities']?.find(entry => entry.localPath?.endsWith('/img-6663-students-blurred.jpg') && available(entry))
   return <Page title="About Me" category="Introduction">
     <section className="about-profile" aria-labelledby="about-profile-title">
-      <div className="about-profile-photo"><img src={nethmaPortrait} alt="Nethma Janson in a pink saree"/></div>
+      <div className="about-profile-photo"><img src={nethmaPortrait} alt="Nethma Janson"/></div>
       <div className="about-profile-copy">
         <h2 id="about-profile-title">HELLO, I'M NETHMA</h2>
         <p className="about-profile-lead"><strong>Teaching is where mathematical logic meets human potential.</strong></p>
@@ -542,8 +541,7 @@ function Assessment() {
 const experience = [
   ['University Micro-Teaching','SLIIT','Micro-teaching modules, instructional design, classroom explanations and reflective improvement.'],
   ['School Teaching Practice','i-GATE College, Thalawathugoda','Secondary Mathematics teaching, lesson planning, assessment, classroom management and mentor guidance.'],
-  ['Private and Institute Teaching','English and Sinhala','Mathematics and Physical Sciences instruction across Sri Lankan Local, Cambridge and Pearson Edexcel curricula.'],
-  ['Permanent O/L Mathematics Teaching','G.C.E. Ordinary Level','Following classroom observations during teaching practice, I was offered a permanent Mathematics teaching appointment. My teaching priorities include weekly past papers, diagnostic feedback, hands-on activities and assistant teacher collaboration.'],
+  ['Secondary Mathematics Teaching','G.C.E. Ordinary Level','Following classroom observations during teaching practice, I was offered a permanent Mathematics teaching appointment. My teaching priorities include weekly past papers, diagnostic feedback, hands-on activities and assistant teacher collaboration.'],
 ]
 function Experience() {
   return <><ol className="timeline">{experience.map(([title,context,copy])=><li key={title} className="reveal"><h3>{title}</h3><p className="eyebrow">{context}</p><p>{copy}</p></li>)}</ol>

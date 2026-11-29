@@ -35,7 +35,7 @@ const mediaCaptions: Record<string,string> = {
   'camscanner-2026-11-26-21-53.pdf': 'Weekly Mathematics marks recorded as part of the past-paper programme. Pupil names and class identifiers have been masked.',
   'geometry-textbook-research-proposal.pdf': 'Written proposal comparing Sri Lankan Grade 10 and Indian Class 9 triangle-geometry tasks using DBUG.',
   'geometry-textbook-proposal-slides.pptx': 'Separate proposal presentation outlining a TIMSS-based comparison of Grade 10 and Class 10 geometry tasks.',
-  'my-growth-smart-goals.pdf': 'Internship priorities and three review milestones for Grades 9–11 Mathematics.',
+  'my-growth-smart-goals.pdf': 'My internship report aligns two core classroom priorities with three semester-long professional goals.',
   'img-6852.webp': 'Certificate excerpt. Registration number, certificate number and signature are excluded.',
   'img-6853.webp': 'Certificate excerpt. Registration number, certificate number and signature are excluded.',
   'img-6854.webp': 'Certificate excerpt. Registration number, certificate number and signature are excluded.',
