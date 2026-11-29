@@ -1,5 +1,5 @@
 import type { Media } from './content'
-import { publicEvidence } from './publicEvidence'
+import { publicEvidence, releasedReviewEvidence } from './publicEvidence'
 import { videoDurations } from './videoDurations'
 
 function evidence(folder: string, files: [filename: string, title: string][]): Media[] {
@@ -7,10 +7,11 @@ function evidence(folder: string, files: [filename: string, title: string][]): M
     const extension = filename.split('.').at(-1)
     const kind = extension === 'mp4' ? 'video' : extension === 'pdf' ? 'pdf' : extension === 'pptx' ? 'slides' : 'image'
     const publicPath = `/media/evidence/${folder}/${filename}`
-    const localPath = publicEvidence.has(publicPath) ? publicPath : `/media/review/${folder}/${filename}`
+    const reviewPath = `/media/review/${folder}/${filename}`
+    const localPath = publicEvidence.has(publicPath) ? publicPath : reviewPath
     const stem = localPath.slice(0, localPath.lastIndexOf('.'))
     return {
-      id: localPath,
+      id: releasedReviewEvidence.has(publicPath) ? reviewPath : localPath,
       title,
       kind,
       caption: mediaCaptions[filename],

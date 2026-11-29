@@ -1,4 +1,26 @@
+export const releasedReviewEvidence = new Set([
+  '/media/evidence/internship/photo-2026-10-05-21-51-34.webp',
+  '/media/evidence/internship/photo-2026-10-07-08-47-05.webp',
+  '/media/evidence/photos/img-6311.webp',
+  '/media/evidence/photos/img-6319.webp',
+  '/media/evidence/photos/img-6321.webp',
+  '/media/evidence/photos/img-6322.webp',
+  '/media/evidence/photos/img-6338.mp4',
+  '/media/evidence/photos/img-6344.mp4',
+  '/media/evidence/photos/img-6397.webp',
+  '/media/evidence/photos/img-6398.mp4',
+  '/media/evidence/photos/img-6400.webp',
+  '/media/evidence/photos/img-6662.mp4',
+  '/media/evidence/photos/img-6663-students-blurred.jpg',
+  '/media/evidence/photos/img-6667-students-blurred.jpg',
+  '/media/evidence/photos/img-6668.webp',
+  '/media/evidence/research/doc261126-26112026163256.pdf',
+  '/media/evidence/university-life/img-2367.webp',
+  '/media/evidence/university-life/img-5154.webp',
+])
+
 export const publicEvidence = new Set([
+  ...releasedReviewEvidence,
   '/media/evidence/goals/my-growth-smart-goals.pdf',
   '/media/evidence/internship/photo-2026-10-07-08-47-03.webp',
   '/media/evidence/internship/photo-2026-10-07-08-47-03-1.webp',
