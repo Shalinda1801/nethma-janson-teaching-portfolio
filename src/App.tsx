@@ -85,7 +85,7 @@ const philosophyStatement = 'I believe learners understand Mathematics and the P
 const academicHighlights = [
   [GraduationCap, 'B.Ed (Hons)', 'Physical Sciences'],
   [BookOpen, 'SLIIT', 'School of Education'],
-  [ChartNoAxesColumnIncreasing, 'GPA', '3.71'],
+  [ChartNoAxesColumnIncreasing, 'GPA', '3.76'],
   [Award, 'Dean’s List', 'Academic recognition'],
   [BriefcaseBusiness, 'O/L Mathematics', 'Current teaching appointment'],
 ] as const
@@ -571,9 +571,9 @@ function Identity() {
   const extracurricular = media['university-extracurricular']
   return <Page title="Professional Identity" category="Professional profile">
     <nav className="section-links jump-nav" aria-label="Professional identity sections">{sections.map(([id,label])=><Link key={id} to={'/professional-identity#'+id}>{label}</Link>)}</nav>
-    <section id="qualifications" className="portfolio-section"><h2>Academic qualifications</h2><div className="card-grid two"><article className="card"><p className="eyebrow">2023–present</p><h3>SLIIT</h3><p>{profile.degree}<br/>Year 4, Semester 2 · GPA 3.71 · Dean’s List</p></article><article className="card"><p className="eyebrow">2020</p><h3>G.C.E. Advanced Level</h3><p>Swarnapali Balika National College, Anuradhapura<br/>Combined Mathematics, Physics and Chemistry</p></article></div></section>
+    <section id="qualifications" className="portfolio-section"><h2>Academic qualifications</h2><div className="card-grid two"><article className="card"><p className="eyebrow">2023–present</p><h3>SLIIT</h3><p>{profile.degree}<br/>Year 4, Semester 2 · GPA 3.76 · Dean’s List</p></article><article className="card"><p className="eyebrow">2020</p><h3>G.C.E. Advanced Level</h3><p>Swarnapali Balika National College, Anuradhapura<br/>Combined Mathematics, Physics and Chemistry</p></article></div></section>
     <section id="teaching-experience" className="portfolio-section"><h2>Teaching experience</h2><p className="lead">Secondary Mathematics and Physical Sciences education in English and Sinhala, across Local, Cambridge and Pearson Edexcel curricula.</p><Experience/></section>
-    <section id="achievements" className="portfolio-section"><h2>Achievements and certificates</h2><p>Dean’s List recognition and a cumulative GPA of 3.71 are recorded in my CV.</p><MediaList items={media['academic-excellence'].filter(entry=>entry.kind==='image')} limit={3}/><Link className="text-link" to={artefactLink('academic-excellence')}>View all academic evidence <ArrowRight size={16}/></Link></section>
+    <section id="achievements" className="portfolio-section"><h2>Achievements and certificates</h2><p>Dean’s List recognition and a cumulative GPA of 3.76 are recorded in my CV.</p><MediaList items={media['academic-excellence'].filter(entry=>entry.kind==='image')} limit={3}/><Link className="text-link" to={artefactLink('academic-excellence')}>View all academic evidence <ArrowRight size={16}/></Link></section>
     <section id="school-community" className="portfolio-section"><h2>School community and internship</h2>
       {community.some(([,items])=>items.length) ? community.filter(([,items])=>items.length).map(([title,items])=><article className="card community-group" key={title}><h3>{title}</h3><MediaList items={items} limit={3}/></article>) : <p>My internship included classroom teaching, school events and collaboration with mentors and assistant teachers at i-GATE College.</p>}
     </section>

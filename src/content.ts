@@ -190,7 +190,7 @@ export const draftArtefactReflections: Record<string, readonly [string, string, 
     'Review the instructions and wait time, add captions, and explain a specific teaching decision shown in each approved clip.',
   ],
   'academic-excellence': [
-    'SLIIT Dean’s List recognition, cumulative GPA of 3.71 and the permanent G.C.E. O/L Mathematics appointment described in the guide.',
+    'SLIIT Dean’s List recognition, cumulative GPA of 3.76 and the permanent G.C.E. O/L Mathematics appointment described in the guide.',
     'These records document academic achievement and the transition from school teaching practice to a permanent classroom role.',
     'The observations behind the appointment offer a way to connect professional progression with specific teaching decisions once the records are available.',
     'Pair the redacted appointment confirmation with observation notes and a revised lesson that shows a specific response to feedback.',
